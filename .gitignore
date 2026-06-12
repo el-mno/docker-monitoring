@@ -1,0 +1,13 @@
+node_modules/
+coverage/
+
+# Local environment configuration; .env.example documents the variables.
+.env
+.env.local
+.env.*.local
+
+# Editor and OS noise
+.DS_Store
+*.log
+.idea/
+.vscode/
