@@ -1,5 +1,5 @@
 # Build stage: install production dependencies against the lockfile.
-FROM node:20-alpine AS deps
+FROM node:24-alpine AS deps
 
 WORKDIR /app
 
@@ -8,7 +8,7 @@ RUN npm ci --omit=dev
 
 # Runtime stage: only the app source and pruned node_modules, running as the
 # unprivileged "node" user that ships with the official image.
-FROM node:20-alpine
+FROM node:24-alpine
 
 ENV NODE_ENV=production
 

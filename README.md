@@ -45,7 +45,7 @@ Only the API (`:3000`) and Grafana (`:3001`) are published to the host. Promethe
 ## Prerequisites
 
 - Docker Engine 24+ with the Compose plugin
-- Node.js 20+ and npm (only needed to run tests/lint outside Docker)
+- Node.js 22+ and npm (only needed to run tests/lint outside Docker)
 
 ## Running locally
 
@@ -145,7 +145,7 @@ Copy `.env.example` to `.env` and fill in values. `.env` is gitignored and never
 ## Security notes
 
 - The app container runs as the unprivileged `node` user, not root
-- The image is built from a pinned `node:20-alpine` tag in a multi-stage build, with dev dependencies excluded from the final stage
+- The image is built from a pinned `node:24-alpine` tag in a multi-stage build, with dev dependencies excluded from the final stage
 - `helmet` sets standard HTTP security headers; `x-powered-by` is disabled
 - All request input is validated with `zod`; malformed JSON and oversized bodies return 4xx instead of 500
 - Prometheus, node-exporter, and cAdvisor are not published to the host
